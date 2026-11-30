@@ -157,7 +157,7 @@ PB.admin = {
 
       <div class="card">
         <div class="section-header">
-          <h3>Danh sách đã đăng ký (${teams.length} đội)</h3>
+          <h3>Danh sách đội tham dự (${teams.length})</h3>
           <button class="btn btn-sm btn-danger" onclick="PB.admin.clearAllTeams()">Xóa hết đội</button>
         </div>
         <div class="table-wrap">
@@ -478,7 +478,7 @@ PB.admin = {
   },
 
   async clearAllTeams() {
-    if (!(await PB.ui.confirm("Toàn bộ danh sách VĐV/đội, lịch thi đấu, đơn đăng ký và BXH trình CLB cũ sẽ bị xóa sạch.", "Xóa sạch dữ liệu VĐV cũ", true))) return;
+    if (!(await PB.ui.confirm("Toàn bộ danh sách VĐV/đội, lịch thi đấu và BXH trình CLB cũ sẽ bị xóa sạch.", "Xóa sạch dữ liệu VĐV cũ", true))) return;
     PB.state.data.teams = [];
     PB.state.data.matches = [];
     PB.state.data.registrations = [];

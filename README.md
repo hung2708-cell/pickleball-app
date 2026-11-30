@@ -1,6 +1,6 @@
 # Bình Dân Pickleball 1986 — Quản lý giải đấu
 
-Ứng dụng web tiếng Việt để quản lý đăng ký, chia bảng, xếp lịch sân, theo dõi nhánh knockout và chấm điểm trực tiếp cho Bình Dân Pickleball 1986.
+Ứng dụng web tiếng Việt để Ban Tổ chức nhập VĐV, chia bảng, xếp lịch sân, theo dõi nhánh knockout và chấm điểm trực tiếp cho Bình Dân Pickleball 1986.
 
 ## 1. Cấu trúc thư mục ("Sai đâu sửa đấy")
 - `index.html`: Khung giao diện chính.

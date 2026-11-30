@@ -1890,7 +1890,7 @@ body.obs-mode > *:not(#obsOverlay) {
 }
 .sc-status-pill.open { background: #10b981; color: #fff; box-shadow: 0 0 12px rgba(16, 185, 129, 0.5); }
 .sc-status-pill.closed { background: rgba(255,255,255,0.2); color: #e5e7eb; }
-.sc-fee-pill {
+.sc-fee-pill, .sc-team-count-pill {
   background: rgba(15, 23, 42, 0.72);
   border: 1px solid rgba(253, 224, 71, 0.45);
   color: #fde047;

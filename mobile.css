@@ -598,3 +598,50 @@ body {
 body.ref-lineup-mode {
   background: #f1f5f9 !important;
 }
+/* Branded dark header and floating tournament navigation. */
+.topbar {
+  background: linear-gradient(112deg, #111614 0%, #171a18 68%, #2c160c 100%) !important;
+}
+.topbar .brand-info h1.brand-name { color: #fff !important; }
+.topbar .brand-tournament-name { color: #cbd5e1 !important; }
+.topbar-inner { padding: 9px 12px !important; }
+.brand-logo {
+  border-color: rgba(253, 186, 116, 0.65) !important;
+  box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.12) !important;
+}
+.main-nav {
+  position: fixed !important;
+  left: 12px !important;
+  right: 12px !important;
+  bottom: calc(10px + env(safe-area-inset-bottom)) !important;
+  width: auto !important;
+  overflow: hidden;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 20px !important;
+  background: rgba(255, 255, 255, 0.96) !important;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.18) !important;
+  padding-bottom: 0 !important;
+}
+.main-nav-inner { padding: 4px !important; gap: 4px !important; }
+.nav-btn {
+  border: 0 !important;
+  border-radius: 15px !important;
+  padding: 7px 3px !important;
+  color: #64748b !important;
+}
+.nav-btn.active {
+  border: 0 !important;
+  background: #fff7ed !important;
+  color: #ea580c !important;
+}
+.sc-hero-cover { min-height: 162px; }
+.sc-hero-cover.has-img { min-height: 194px; }
+.sc-hero-emblem {
+  top: 58%;
+  right: 12px;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+}
+.sc-hero-title-block { padding-right: 56px; }
+body { padding-bottom: calc(92px + env(safe-area-inset-bottom)) !important; }

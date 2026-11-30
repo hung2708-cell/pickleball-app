@@ -2137,6 +2137,79 @@ body.obs-mode > *:not(#obsOverlay) {
   font-size: 0.86rem;
   line-height: 1.7;
 }
+.topbar {
+  background: linear-gradient(112deg, #111614 0%, #171a18 68%, #2c160c 100%) !important;
+  color: #fff !important;
+  border-bottom: 2px solid var(--primary) !important;
+  box-shadow: 0 3px 14px rgba(15, 23, 42, 0.14) !important;
+}
+.brand-info h1 { color: #fff !important; }
+.brand-year {
+  border-color: rgba(253, 186, 116, 0.5);
+  background: var(--primary);
+  color: #fff;
+}
+.brand-tournament-name { color: #cbd5e1; }
+.chip-local { background: rgba(255, 255, 255, 0.12) !important; color: #e2e8f0 !important; }
+.chip-cloud { background: rgba(5, 150, 105, 0.18) !important; color: #a7f3d0 !important; }
+.chip-rule { background: rgba(234, 88, 12, 0.18) !important; color: #fed7aa !important; }
+.role-viewer { background: rgba(255, 255, 255, 0.12) !important; color: #f8fafc !important; }
+.btn-header-auth {
+  background: var(--primary) !important;
+  border-color: var(--primary) !important;
+  color: #fff !important;
+}
+.btn-header-auth:hover { background: var(--primary-dark) !important; }
+.main-nav {
+  background: #171a18 !important;
+  border-bottom-color: #2f3531 !important;
+}
+.nav-btn { color: #cbd5e1 !important; }
+.nav-btn:hover { background: rgba(255, 255, 255, 0.07) !important; color: #fff !important; }
+.nav-btn.active {
+  color: #fdba74 !important;
+  border-bottom-color: var(--primary) !important;
+}
+.container { max-width: 1180px; padding-top: 22px; }
+.stat-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+.stat-card::before {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 3px;
+  background: var(--primary);
+  content: "";
+}
+.stat-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+.sc-hero-card { border-radius: 20px; }
+.sc-hero-cover {
+  min-height: 176px;
+  background-image:
+    radial-gradient(circle at 82% 18%, rgba(234, 88, 12, 0.48), transparent 30%),
+    linear-gradient(120deg, #121715, #24170f 58%, #b44512);
+}
+.sc-hero-cover.has-img { min-height: 220px; }
+.sc-hero-overlay { position: relative; min-height: inherit; }
+.sc-hero-emblem {
+  position: absolute;
+  top: 50%;
+  right: 20px;
+  width: 64px;
+  height: 64px;
+  transform: translateY(-50%);
+  object-fit: cover;
+  border: 2px solid rgba(255, 255, 255, 0.84);
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
+}
+.sc-hero-title-block { padding-right: 74px; }
+.court-card, .match-item, .sc-kpi-card { border-radius: 16px; }
+.court-card { transition: transform 0.16s ease, box-shadow 0.16s ease; }
+.court-card:hover { transform: translateY(-2px); }
 .sc-admin-kpi-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);

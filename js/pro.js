@@ -95,6 +95,7 @@ PB.pro = {
       <div class="sc-hero-card">
         <div class="sc-hero-cover ${hasBanner ? "has-img" : ""}" ${hasBanner ? `style="background-image:url('${PB.app.escape(info.banner)}')"` : ""}>
           <div class="sc-hero-overlay">
+            <img class="sc-hero-emblem" src="logo.png" alt="" />
             <div class="sc-hero-top-badges">
               ${cfg.enabled
                 ? `<span class="sc-status-pill open">● ĐANG MỞ ĐĂNG KÝ</span>`

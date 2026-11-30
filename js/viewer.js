@@ -16,6 +16,7 @@ PB.viewer = {
   bzScale: 1,
   bzX: 0,
   bzY: 0,
+  bzHasAutoFit: false,
   bzTop2Only: false,
   bzExpanded: false,
 
@@ -31,7 +32,7 @@ PB.viewer = {
   },
 
   setBzZoom(pctVal) {
-    this.bzScale = Math.max(0.3, Math.min(1.8, Number(pctVal) / 100));
+    this.bzScale = Math.max(0.2, Math.min(1.8, Number(pctVal) / 100));
     this._applyBzTransform();
   },
 
@@ -46,11 +47,12 @@ PB.viewer = {
     const vw = vp.clientWidth;
     const cw = canvas.scrollWidth || canvas.offsetWidth;
     if (vw > 0 && cw > 0) {
-      const fit = Math.max(0.32, Math.min(1.0, (vw - 12) / cw));
+      const fit = Math.max(0.2, Math.min(1.0, (vw - 12) / cw));
       this.bzScale = fit;
       this.bzX = Math.max(0, (vw - cw * fit) / 2);
       this.bzY = 8;
       this._applyBzTransform();
+      this.bzHasAutoFit = true;
     }
   },
 
@@ -59,6 +61,7 @@ PB.viewer = {
     this.bzX = 0;
     this.bzY = 0;
     this._applyBzTransform();
+    this.bzHasAutoFit = true;
   },
 
   toggleBzTop2() {
@@ -128,7 +131,7 @@ PB.viewer = {
         const dx = e.touches[0].clientX - e.touches[1].clientX;
         const dy = e.touches[0].clientY - e.touches[1].clientY;
         const curDist = Math.hypot(dx, dy);
-        this.bzScale = Math.max(0.3, Math.min(1.8, pinchScale * (curDist / pinchDist)));
+        this.bzScale = Math.max(0.2, Math.min(1.8, pinchScale * (curDist / pinchDist)));
         this._applyBzTransform();
       }
     }, { passive: false });
@@ -172,12 +175,11 @@ PB.viewer = {
     const matches = PB.state.data.matches;
     const live = matches.filter((m) => m.status === "live").length;
     const done = matches.filter((m) => m.status === "finished").length;
-    const pct = matches.length ? Math.round((done / matches.length) * 100) : 0;
     el.innerHTML = `
       <div class="stat-card"><div class="stat-label">Đội tham dự</div><div class="stat-value">${teams}</div></div>
       <div class="stat-card"><div class="stat-label">Tổng số trận</div><div class="stat-value">${matches.length}</div></div>
       <div class="stat-card"><div class="stat-label">Đang thi đấu</div><div class="stat-value accent-live">${live}</div></div>
-      <div class="stat-card"><div class="stat-label">Tiến độ giải</div><div class="stat-value accent-ok">${done}/${matches.length} (${pct}%)</div></div>
+      <div class="stat-card"><div class="stat-label">Đã kết thúc</div><div class="stat-value accent-ok">${matches.length ? `${done}/${matches.length}` : "0"}</div></div>
     `;
   },
 
@@ -316,14 +318,14 @@ PB.viewer = {
             </div>
             <div class="score-row ${m.server === "A" ? "serving" : ""}">
               <div class="team-name-line">
-                ${m.server === "A" ? '<span class="serve-dot"></span>' : ""}
+                ${m.server === "A" ? '<span class="serve-dot" title="Đang giao bóng"></span>' : ""}
                 <span>${PB.app.escape(nameA)}</span> ${this._teamBadgeHtml(m.teamA)}
               </div>
               <div class="score-num">${m.scoreA}</div>
             </div>
             <div class="score-row ${m.server === "B" ? "serving" : ""}">
               <div class="team-name-line">
-                ${m.server === "B" ? '<span class="serve-dot"></span>' : ""}
+                ${m.server === "B" ? '<span class="serve-dot" title="Đang giao bóng"></span>' : ""}
                 <span>${PB.app.escape(nameB)}</span> ${this._teamBadgeHtml(m.teamB)}
               </div>
               <div class="score-num">${m.scoreB}</div>
@@ -333,8 +335,9 @@ PB.viewer = {
               <span>${m.matchType === "team" ? "Đồng đội (4 trận)" : `Set: ${m.setsA} - ${m.setsB}`}</span>
             </div>
             ${setsHtml}
+            ${m.matchType === "team" && !this.expandedLiveCards[m.id] ? this._renderTeamSubMiniStrip(m) : ""}
             <div class="court-card-actions">
-              <button class="btn btn-sm btn-primary" onclick="PB.viewer.openMatchAsReferee('${m.id}')">Trọng tài</button>
+              ${PB.auth.isReferee() ? `<button class="btn btn-sm btn-primary" onclick="PB.viewer.openMatchAsReferee('${m.id}')">Trọng tài</button>` : ""}
               ${m.matchType === "team"
                 ? `<button class="btn btn-sm btn-secondary" onclick="PB.viewer.toggleLiveDetail('${m.id}')">${this.expandedLiveCards[m.id] ? "Ẩn chi tiết ▴" : "Chi tiết ▾"}</button>`
                 : `<button class="btn btn-sm btn-secondary" onclick="PB.viewer.openMatchLog('${m.id}')">Chi tiết</button>`}
@@ -351,7 +354,7 @@ PB.viewer = {
     const listEl = document.getElementById("allMatchesList");
     listEl.innerHTML = list.length
       ? list.map((m) => this._matchRowHtml(m)).join("")
-      : `<div class="card muted text-center">Chưa có lịch thi đấu. Ban tổ chức hãy vào mục Quản lý để tạo giải hoặc tải dữ liệu mẫu.</div>`;
+      : `<div class="card muted text-center">Ban tổ chức đang cập nhật lịch thi đấu. Vui lòng quay lại sau.</div>`;
   },
 
   _matchRowHtml(m) {
@@ -390,7 +393,7 @@ PB.viewer = {
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
           <div class="match-score-pill">${scoreText}</div>
-          ${m.logs && m.logs.length ? `<button class="btn btn-sm btn-secondary" onclick="PB.viewer.openMatchLog('${m.id}')">Log</button>` : ""}
+          ${m.logs && m.logs.length ? `<button class="btn btn-sm btn-secondary" onclick="PB.viewer.openMatchLog('${m.id}')">Lịch sử</button>` : ""}
         </div>
       </div>
     `;
@@ -569,7 +572,7 @@ PB.viewer = {
         <div class="bz-toolbar">
           <div class="bz-zoom-group">
             <button class="bz-btn" onclick="PB.viewer.stepBzZoom(-15)">−</button>
-            <input type="range" id="bzZoomSlider" class="bz-slider" min="30" max="180" value="${Math.round(this.bzScale * 100)}" oninput="PB.viewer.setBzZoom(this.value)" />
+            <input type="range" id="bzZoomSlider" class="bz-slider" min="20" max="180" value="${Math.round(this.bzScale * 100)}" oninput="PB.viewer.setBzZoom(this.value)" />
             <span id="bzPctLabel" class="bz-pct">${Math.round(this.bzScale * 100)}%</span>
             <button class="bz-btn" onclick="PB.viewer.stepBzZoom(15)">+</button>
           </div>
@@ -590,6 +593,7 @@ PB.viewer = {
       `;
       this.initBzGestures();
       this._applyBzTransform();
+      if (!this.bzHasAutoFit) setTimeout(() => this.fitBzToScreen(), 60);
     }
   },
 

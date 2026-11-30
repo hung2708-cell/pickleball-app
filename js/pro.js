@@ -69,6 +69,26 @@ PB.pro = {
 
     const curTeams = d.teams.length;
     const liveCount = d.matches.filter((match) => match.status === "live").length;
+    const finishedCount = d.matches.filter((match) => match.status === "finished").length;
+    const statusLabel = liveCount
+      ? `● ${liveCount} TRẬN ĐANG THI ĐẤU`
+      : d.matches.length && finishedCount === d.matches.length
+        ? "GIẢI ĐÃ KẾT THÚC"
+        : finishedCount
+          ? "GIẢI ĐANG DIỄN RA"
+          : "SẮP DIỄN RA";
+    const eventDate = info.startTime ? new Date(info.startTime) : null;
+    const eventDateLabel = eventDate && !Number.isNaN(eventDate.getTime())
+      ? eventDate.toLocaleString("vi-VN", {
+        weekday: "long",
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit"
+      })
+      : "";
+    const formatLabel = PB.rules.getFormatSummary(d.settings);
 
     el.classList.remove("hidden");
     el.innerHTML = `
@@ -76,32 +96,32 @@ PB.pro = {
         <div class="sc-hero-cover ${hasBanner ? "has-img" : ""}" ${hasBanner ? `style="background-image:url('${PB.app.escape(info.banner)}')"` : ""}>
           <div class="sc-hero-overlay">
             <div class="sc-hero-top-badges">
-              <span class="sc-status-pill ${liveCount ? "open" : "closed"}">${liveCount ? `● ${liveCount} TRẬN ĐANG ĐẤU` : "GIẢI ĐẤU"}</span>
+              <span class="sc-status-pill ${liveCount ? "open" : "closed"}">${statusLabel}</span>
               <span class="sc-team-count-pill">${curTeams} đội tham dự</span>
             </div>
             <div class="sc-hero-title-block">
               <h2>${PB.app.escape(d.tournamentName)}</h2>
-              ${info.subtitle ? `<div class="sc-hero-sub">📍 ${PB.app.escape(info.subtitle)}</div>` : ""}
+              <div class="sc-event-meta">
+                <span class="${eventDateLabel ? "" : "is-pending"}"><strong>Thời gian</strong>${eventDateLabel ? PB.app.escape(eventDateLabel) : "Chưa cập nhật"}</span>
+                <span class="${info.subtitle ? "" : "is-pending"}"><strong>Địa điểm</strong>${info.subtitle ? PB.app.escape(info.subtitle) : "Chưa cập nhật"}</span>
+                <span><strong>Thể thức</strong>${PB.app.escape(formatLabel)}</span>
+                <span><strong>Số sân</strong>${Number(d.settings.numCourts) || 4} sân</span>
+              </div>
             </div>
           </div>
         </div>
 
-        <div class="sc-hero-body">
-          ${info.startTime ? `<div id="scCountdownBox" class="sc-countdown-box"></div>` : ""}
-
-          ${d.teams.length ? `
-            <div class="sc-hero-cta-row">
-              <button class="btn btn-success sc-btn-checkin" onclick="PB.pro.openCheckInModal()">✓ Check-in đội</button>
-            </div>
-          ` : ""}
-
-          ${info.announcement ? `
-            <div class="sc-announcement-box">
-              <div class="sc-ann-title">Thông báo & Điều lệ BTC</div>
-              <div class="sc-ann-text">${PB.app.escape(info.announcement).replace(/\n/g, "<br/>")}</div>
-            </div>
-          ` : ""}
-        </div>
+        ${eventDateLabel || info.announcement ? `
+          <div class="sc-hero-body">
+            ${eventDateLabel ? `<div id="scCountdownBox" class="sc-countdown-box"></div>` : ""}
+            ${info.announcement ? `
+              <div class="sc-announcement-box">
+                <div class="sc-ann-title">Thông báo & Điều lệ BTC</div>
+                <div class="sc-ann-text">${PB.app.escape(info.announcement).replace(/\n/g, "<br/>")}</div>
+              </div>
+            ` : ""}
+          </div>
+        ` : ""}
 
         ${hasSponsors ? `
           <div class="pro-sponsors-bar">
@@ -135,7 +155,7 @@ PB.pro = {
             <span class="badge badge-serieA">${d.settings.category === "doubles" ? "Đánh Đôi" : "Đồng đội"}</span>
           </div>
           <div class="sc-bank-ticket" style="margin-top:0;">
-            <div class="sc-bank-row"><span>Thể thức tính điểm</span><strong>${d.settings.scoringMode === "sideout" ? "Side-out" : "Rally"} • ${d.settings.targetPoints}đ (BO${d.settings.bestOf})</strong></div>
+            <div class="sc-bank-row"><span>Thể thức tính điểm</span><strong>${PB.app.escape(formatLabel)}</strong></div>
             <div class="sc-bank-row"><span>Số sân thi đấu</span><strong>${d.settings.numCourts || 4} sân</strong></div>
             <div class="sc-bank-row"><span>Số đội tham dự</span><strong>${curTeams} đội</strong></div>
           </div>
@@ -143,18 +163,15 @@ PB.pro = {
             <div style="margin-top:12px;">
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:6px;flex-wrap:wrap;">
                 <span class="muted" style="font-size:0.76rem;font-weight:800;">ĐỘI THAM DỰ (${d.teams.length})</span>
-                <span class="badge badge-done">Đã đến sân: ${d.teams.filter(t => t.checkedIn).length}/${d.teams.length}</span>
               </div>
               <div class="sc-public-roster">
                 ${d.teams.map((t, idx) => `
-                  <div class="sc-roster-row ${t.checkedIn ? "is-checkedin" : ""}" onclick="PB.pro.openCheckInModal()">
+                  <div class="sc-roster-row">
                     <div class="sc-roster-name">
                       <strong>${idx + 1}. ${PB.app.escape(t.name)}</strong>
                       ${t.club ? `<span class="muted" style="font-size:0.74rem;"> • ${PB.app.escape(t.club)}</span>` : ""}
                     </div>
-                    ${t.checkedIn
-                      ? `<span class="badge badge-done">✓ Đã đến${t.checkedInAt ? " " + PB.app.escape(t.checkedInAt) : ""}</span>`
-                      : `<span class="badge badge-wait">Chưa đến</span>`}
+                    <span class="badge badge-wait">${t.group ? `Bảng ${PB.app.escape(t.group)}` : "Chưa chia bảng"}</span>
                   </div>
                 `).join("")}
               </div>
@@ -163,7 +180,7 @@ PB.pro = {
         </div>
       ` : ""}
     `;
-    this.startCountdown(info.startTime);
+    this.startCountdown(eventDateLabel ? info.startTime : "");
   },
 
   renderTournamentRegulations() {

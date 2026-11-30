@@ -124,11 +124,7 @@ PB.app = {
     this.themeMode = modes.includes(savedMode) ? savedMode : "auto";
     this.themeMedia = window.matchMedia("(prefers-color-scheme: dark)");
 
-    const select = document.getElementById("themeModeSelect");
-    if (select) {
-      select.value = this.themeMode;
-      select.addEventListener("change", () => this.setThemeMode(select.value));
-    }
+    document.getElementById("themeModeButton")?.addEventListener("click", () => this.cycleThemeMode());
 
     const onSystemThemeChange = () => {
       if (this.themeMode === "auto") this.applyTheme();
@@ -139,6 +135,12 @@ PB.app = {
       this.themeMedia.addListener(onSystemThemeChange);
     }
     this.applyTheme();
+  },
+
+  cycleThemeMode() {
+    const modes = ["auto", "light", "dark"];
+    const nextMode = modes[(modes.indexOf(this.themeMode) + 1) % modes.length];
+    this.setThemeMode(nextMode);
   },
 
   setThemeMode(mode) {
@@ -156,6 +158,20 @@ PB.app = {
     document.documentElement.style.colorScheme = theme;
     const themeColor = document.querySelector('meta[name="theme-color"]');
     if (themeColor) themeColor.content = isDark ? "#0b1220" : "#ffffff";
+
+    const button = document.getElementById("themeModeButton");
+    if (button) {
+      const icons = {
+        auto: '<rect x="3" y="4" width="18" height="13" rx="2"></rect><path d="M8 21h8m-4-4v4"></path><path d="M12 8v5m-2.5-2.5H14"></path>',
+        light: '<circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path>',
+        dark: '<path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"></path>'
+      };
+      const labels = { auto: "Tự động", light: "Sáng", dark: "Tối" };
+      const nextMode = this.themeMode === "auto" ? "light" : this.themeMode === "light" ? "dark" : "auto";
+      button.innerHTML = `<svg class="theme-mode-icon" viewBox="0 0 24 24" aria-hidden="true">${icons[this.themeMode]}</svg>`;
+      button.setAttribute("aria-label", `Giao diện ${labels[this.themeMode]}; nhấn để chuyển sang ${labels[nextMode]}`);
+      button.title = `Giao diện: ${labels[this.themeMode]} · chuyển sang ${labels[nextMode]}`;
+    }
   },
 
   saveUiState(patch) {
@@ -174,7 +190,11 @@ PB.app = {
   },
 
 
-  _navTabs: ["live", "standings", "referee", "admin"],
+  _navTabs: ["live", "standings"],
+
+  _getVisibleNavButtons() {
+    return Array.from(document.querySelectorAll(".nav-btn")).filter((button) => !button.classList.contains("hidden"));
+  },
 
   updateNavSlider(tab) {
     const pill = document.getElementById("navSliderPill");
@@ -195,8 +215,9 @@ PB.app = {
 
     const getIdxFromX = (clientX) => {
       const rel = Math.max(0, Math.min(navRect.width - 10, clientX - navRect.left - 5));
-      const tabW = (navRect.width - 10) / 4;
-      return Math.max(0, Math.min(3, Math.floor(rel / tabW)));
+      const tabCount = this._navTabs.length;
+      const tabW = tabCount ? (navRect.width - 10) / tabCount : navRect.width;
+      return Math.max(0, Math.min(tabCount - 1, Math.floor(rel / tabW)));
     };
 
     navInner.addEventListener("touchstart", (e) => {
@@ -214,8 +235,9 @@ PB.app = {
         pill.classList.add("dragging");
       }
       if (isDragging) {
-        const tabW = (navRect.width - 10) / 4;
-        const maxTx = tabW * 3;
+        const tabCount = this._navTabs.length;
+        const tabW = (navRect.width - 10) / tabCount;
+        const maxTx = tabW * (tabCount - 1);
         const rawTx = (curX - navRect.left - 5) - (tabW / 2);
         const clamped = Math.max(0, Math.min(maxTx, rawTx));
         pill.style.transform = `translateX(${clamped}px)`;
@@ -284,29 +306,49 @@ PB.app = {
     }
 
     const s = d.settings;
-    document.getElementById("ruleSummaryBadge").textContent =
-      `${s.category === "doubles" ? "Đôi" : "Đồng đội"} • ${s.scoringMode === "sideout" ? "Side-out" : "Rally"} • ${s.targetPoints}đ (BO${s.bestOf})`;
+    document.getElementById("ruleSummaryBadge").textContent = PB.rules.getFormatSummary(s);
 
     // Role UI
     const role = PB.auth.getRole();
+    document.body.dataset.role = role;
     const roleBadge = document.getElementById("roleBadge");
     const btnAuth = document.getElementById("btnAuth");
+    const refereeNav = document.querySelector('.nav-btn[data-tab="referee"]');
+    const adminNav = document.querySelector('.nav-btn[data-tab="admin"]');
+    refereeNav?.classList.toggle("hidden", role !== "referee" && role !== "admin");
+    adminNav?.classList.toggle("hidden", role !== "admin");
+    this._navTabs = this._getVisibleNavButtons().map((button) => button.dataset.tab);
+    if (!this._navTabs.includes(this.currentTab)) {
+      this.currentTab = "live";
+      this.saveUiState({ currentTab: "live" });
+    }
+
     if (role === "admin") {
+      roleBadge.classList.remove("hidden");
       roleBadge.textContent = "Quản lý";
       roleBadge.className = "role-pill role-admin";
       btnAuth.textContent = "Đăng xuất";
       btnAuth.onclick = () => this.logout();
     } else if (role === "referee") {
+      roleBadge.classList.remove("hidden");
       roleBadge.textContent = "Trọng tài";
       roleBadge.className = "role-pill role-referee";
       btnAuth.textContent = "Đăng xuất";
       btnAuth.onclick = () => this.logout();
     } else {
       roleBadge.textContent = "Khán giả";
-      roleBadge.className = "role-pill role-viewer";
+      roleBadge.className = "role-pill role-viewer hidden";
       btnAuth.textContent = "Đăng nhập";
       btnAuth.onclick = () => this.openAuthModal();
     }
+
+    document.querySelectorAll(".nav-btn").forEach((button) => {
+      button.classList.toggle("active", button.dataset.tab === this.currentTab);
+    });
+    document.querySelectorAll(".tab-panel").forEach((panel) => {
+      panel.classList.toggle("active", panel.id === `tab-${this.currentTab}`);
+    });
+    this.updateNavSlider(this.currentTab);
 
     if (this.currentTab === "live" || this.currentTab === "standings") PB.viewer.renderAll();
     else if (this.currentTab === "referee") PB.referee.render();

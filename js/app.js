@@ -97,7 +97,7 @@ PB.ui = {
       sel.blur();
       const opts = Array.from(sel.options).map((o) => ({ value: o.value, label: o.textContent }));
       const labelEl = sel.closest(".form-group")?.querySelector("label");
-      const title = labelEl ? labelEl.textContent.trim() : "Lựa chọn";
+      const title = labelEl ? labelEl.textContent.trim() : sel.getAttribute("aria-label") || "Lựa chọn";
       this.openPicker({
         title,
         options: opts,
@@ -115,6 +115,48 @@ PB.ui = {
 
 PB.app = {
   currentTab: "live",
+  themeMode: "auto",
+  themeMedia: null,
+
+  initTheme() {
+    const savedMode = localStorage.getItem("pb_theme_mode_v1");
+    const modes = ["auto", "light", "dark"];
+    this.themeMode = modes.includes(savedMode) ? savedMode : "auto";
+    this.themeMedia = window.matchMedia("(prefers-color-scheme: dark)");
+
+    const select = document.getElementById("themeModeSelect");
+    if (select) {
+      select.value = this.themeMode;
+      select.addEventListener("change", () => this.setThemeMode(select.value));
+    }
+
+    const onSystemThemeChange = () => {
+      if (this.themeMode === "auto") this.applyTheme();
+    };
+    if (this.themeMedia.addEventListener) {
+      this.themeMedia.addEventListener("change", onSystemThemeChange);
+    } else {
+      this.themeMedia.addListener(onSystemThemeChange);
+    }
+    this.applyTheme();
+  },
+
+  setThemeMode(mode) {
+    if (!["auto", "light", "dark"].includes(mode)) return;
+    this.themeMode = mode;
+    localStorage.setItem("pb_theme_mode_v1", mode);
+    this.applyTheme();
+  },
+
+  applyTheme() {
+    const isDark = this.themeMode === "dark" ||
+      (this.themeMode === "auto" && this.themeMedia?.matches);
+    const theme = isDark ? "dark" : "light";
+    document.documentElement.dataset.theme = theme;
+    document.documentElement.style.colorScheme = theme;
+    const themeColor = document.querySelector('meta[name="theme-color"]');
+    if (themeColor) themeColor.content = isDark ? "#0b1220" : "#ffffff";
+  },
 
   saveUiState(patch) {
     try {
@@ -196,6 +238,7 @@ PB.app = {
   },
 
   init() {
+    this.initTheme();
     if (PB.pro) PB.pro.checkObsMode();
     PB.ui.initGlobalIosSelects();
     this.initMobileNavSlider();

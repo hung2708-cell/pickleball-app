@@ -3297,3 +3297,359 @@ body.ref-scoring-mode, body.ref-lineup-mode { background: #f1f5f9 !important; }
 .court-card-actions .btn { min-width: 104px; }
 .match-item { border-radius: 14px; box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04); }
 .main-nav { box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05); }
+
+/* SportConnect-inspired theme modes, while keeping the club's orange identity. */
+html[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f4f6fa;
+  --surface: #ffffff;
+  --surface-sub: #f8fafc;
+  --border: #e2e8f0;
+  --text: #0f172a;
+  --text-2: #334155;
+  --muted: #64748b;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0b1220;
+  --surface: #111b2b;
+  --surface-sub: #172337;
+  --border: #29364a;
+  --text: #e7edf5;
+  --text-2: #c3cfde;
+  --muted: #91a0b4;
+  --primary: #f97316;
+  --primary-dark: #ea580c;
+  --primary-soft: rgba(249, 115, 22, 0.15);
+  --emerald: #34d399;
+  --emerald-soft: rgba(16, 185, 129, 0.14);
+  --gold: #fbbf24;
+  --gold-soft: rgba(245, 158, 11, 0.14);
+  --danger: #f87171;
+  --danger-soft: rgba(239, 68, 68, 0.14);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 8px 20px rgba(0, 0, 0, 0.24);
+  --shadow-float: 0 14px 36px rgba(0, 0, 0, 0.34);
+}
+
+html[data-theme="light"],
+html[data-theme="light"] body {
+  color-scheme: light !important;
+}
+
+html[data-theme="dark"],
+html[data-theme="dark"] body {
+  color-scheme: dark !important;
+}
+
+html[data-theme="light"] body {
+  background: var(--bg) !important;
+  color: var(--text) !important;
+}
+
+html[data-theme="dark"] body {
+  background: var(--bg) !important;
+  color: var(--text) !important;
+}
+
+.theme-mode-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 34px;
+  padding: 3px 8px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background: #f8fafc;
+  color: #334155;
+}
+.theme-mode-icon {
+  width: 15px;
+  height: 15px;
+  flex: 0 0 auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-width: 1.8;
+}
+.theme-mode-control select {
+  width: 78px;
+  min-width: 0;
+  padding: 2px 14px 2px 1px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  outline: 0;
+  background: transparent !important;
+  color: inherit !important;
+  font: inherit;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+html[data-theme="light"] .topbar {
+  background: #ffffff !important;
+  color: #0f172a !important;
+  border-bottom-color: #e2e8f0 !important;
+}
+html[data-theme="light"] .main-nav {
+  background: #ffffff !important;
+  border-bottom-color: #e2e8f0 !important;
+}
+html[data-theme="light"] .theme-mode-control {
+  border-color: #e2e8f0;
+  background: #f8fafc;
+  color: #334155;
+}
+
+html[data-theme="dark"] .topbar {
+  background: #0b1220 !important;
+  color: #e7edf5 !important;
+  border-bottom: 1px solid #29364a !important;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.22) !important;
+}
+html[data-theme="dark"] .brand-logo {
+  background: #ffffff !important;
+  border-color: #29364a !important;
+}
+html[data-theme="dark"] .brand-info h1 { color: #f8fafc !important; }
+html[data-theme="dark"] .brand-year {
+  background: #f97316 !important;
+  color: #ffffff !important;
+}
+html[data-theme="dark"] .chip-local {
+  background: #172337 !important;
+  color: #c3cfde !important;
+}
+html[data-theme="dark"] .chip-cloud {
+  background: rgba(16, 185, 129, 0.14) !important;
+  color: #6ee7b7 !important;
+  border-color: rgba(52, 211, 153, 0.35) !important;
+}
+html[data-theme="dark"] .chip-rule {
+  background: rgba(249, 115, 22, 0.15) !important;
+  color: #fdba74 !important;
+  border-color: rgba(249, 115, 22, 0.35) !important;
+}
+html[data-theme="dark"] .role-viewer {
+  background: #172337 !important;
+  color: #c3cfde !important;
+}
+html[data-theme="dark"] .btn-header-auth {
+  background: #172337 !important;
+  color: #e7edf5 !important;
+  border-color: #35445c !important;
+}
+html[data-theme="dark"] .btn-header-auth:hover { background: #24334a !important; }
+html[data-theme="dark"] .main-nav {
+  background: #111b2b !important;
+  border-bottom-color: #29364a !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2) !important;
+}
+html[data-theme="dark"] .nav-btn { color: #91a0b4 !important; }
+html[data-theme="dark"] .nav-btn:hover {
+  background: #172337 !important;
+  color: #e7edf5 !important;
+}
+html[data-theme="dark"] .nav-btn.active {
+  color: #fb923c !important;
+  border-bottom-color: #f97316 !important;
+}
+html[data-theme="dark"] .theme-mode-control {
+  border-color: #35445c;
+  background: #172337;
+  color: #d7e0eb;
+}
+html[data-theme="dark"] .theme-mode-control select,
+html[data-theme="dark"] .theme-mode-control option {
+  background-color: #172337 !important;
+  color: #e7edf5 !important;
+}
+
+html[data-theme="dark"] .card,
+html[data-theme="dark"] .stat-card,
+html[data-theme="dark"] .court-card,
+html[data-theme="dark"] .match-item,
+html[data-theme="dark"] .lock-card,
+html[data-theme="dark"] .ref-console,
+html[data-theme="dark"] .bracket-tree-section,
+html[data-theme="dark"] .bt-node,
+html[data-theme="dark"] .sc-hero-card,
+html[data-theme="dark"] .sc-kpi-card,
+html[data-theme="dark"] .sc-reg-item,
+html[data-theme="dark"] .tournament-regulations,
+html[data-theme="dark"] .bz-toolbar,
+html[data-theme="dark"] .bz-legend {
+  background: var(--surface) !important;
+  border-color: var(--border) !important;
+  color: var(--text) !important;
+  box-shadow: var(--shadow-sm) !important;
+}
+html[data-theme="dark"] .court-card { border-left-color: #475569 !important; }
+html[data-theme="dark"] .court-card.is-live { border-left-color: #f97316 !important; }
+html[data-theme="dark"] .court-card.is-queued { border-left-color: #64748b !important; }
+html[data-theme="dark"] .court-card-head,
+html[data-theme="dark"] .court-card-actions,
+html[data-theme="dark"] .ios27-modal-head {
+  border-color: var(--border) !important;
+}
+html[data-theme="dark"] .court-pill,
+html[data-theme="dark"] .match-score-pill,
+html[data-theme="dark"] .team-sub-score {
+  background: #25344a !important;
+  color: #f8fafc !important;
+  border-color: #35445c !important;
+}
+html[data-theme="dark"] .score-row,
+html[data-theme="dark"] .bt-slot,
+html[data-theme="dark"] .admin-group-box,
+html[data-theme="dark"] .sc-announcement-box,
+html[data-theme="dark"] .sc-bank-ticket,
+html[data-theme="dark"] .admin-group-row,
+html[data-theme="dark"] .sc-roster-row,
+html[data-theme="dark"] .ref-side,
+html[data-theme="dark"] .bz-viewport {
+  background-color: var(--surface-sub) !important;
+  border-color: var(--border) !important;
+  color: var(--text-2) !important;
+}
+html[data-theme="dark"] .score-row.serving,
+html[data-theme="dark"] .ref-side.is-serving {
+  background: rgba(249, 115, 22, 0.14) !important;
+  border-color: rgba(249, 115, 22, 0.55) !important;
+}
+html[data-theme="dark"] .sc-roster-row.is-checkedin {
+  background: rgba(16, 185, 129, 0.12) !important;
+  border-color: rgba(52, 211, 153, 0.35) !important;
+}
+html[data-theme="dark"] .sc-fpill,
+html[data-theme="dark"] .sc-cat-pill {
+  background: #172337 !important;
+  border-color: #35445c !important;
+  color: #c3cfde !important;
+}
+html[data-theme="dark"] .sc-fpill.active,
+html[data-theme="dark"] .sc-cat-pill.active {
+  background: rgba(249, 115, 22, 0.15) !important;
+  border-color: #f97316 !important;
+  color: #fdba74 !important;
+}
+html[data-theme="dark"] .subtabs {
+  background: #172337 !important;
+  border-color: #29364a !important;
+}
+html[data-theme="dark"] .subtab-btn { color: #c3cfde !important; }
+html[data-theme="dark"] .subtab-btn.active {
+  background: #ea580c !important;
+  color: #ffffff !important;
+}
+html[data-theme="dark"] .input,
+html[data-theme="dark"] .input-sm,
+html[data-theme="dark"] textarea,
+html[data-theme="dark"] select,
+html[data-theme="dark"] .input-search,
+html[data-theme="dark"] .ios27-select-btn {
+  background-color: #0f1929 !important;
+  border-color: #35445c !important;
+  color: #e7edf5 !important;
+}
+html[data-theme="dark"] input::placeholder,
+html[data-theme="dark"] textarea::placeholder { color: #8291a6 !important; }
+html[data-theme="dark"] .btn-secondary,
+html[data-theme="dark"] .bz-btn {
+  background: #172337 !important;
+  color: #d7e0eb !important;
+  border-color: #35445c !important;
+}
+html[data-theme="dark"] .btn-secondary:hover,
+html[data-theme="dark"] .bz-btn:hover { background: #24334a !important; }
+html[data-theme="dark"] .bz-btn.is-primary { background: #ea580c !important; color: #fff !important; }
+html[data-theme="dark"] .bz-btn.is-active {
+  background: rgba(249, 115, 22, 0.15) !important;
+  border-color: #f97316 !important;
+  color: #fdba74 !important;
+}
+html[data-theme="dark"] .bz-viewport {
+  background-image: radial-gradient(#34445b 1px, transparent 1px) !important;
+}
+html[data-theme="dark"] .bz-pct,
+html[data-theme="dark"] .muted,
+html[data-theme="dark"] .stat-label,
+html[data-theme="dark"] .sc-kpi-lbl,
+html[data-theme="dark"] .sc-reg-meta,
+html[data-theme="dark"] .sc-hero-sub,
+html[data-theme="dark"] .sc-ann-text,
+html[data-theme="dark"] .sc-bank-row,
+html[data-theme="dark"] .rules-summary-hint,
+html[data-theme="dark"] .tournament-regulations-body {
+  color: var(--muted) !important;
+}
+html[data-theme="dark"] .section-header h2,
+html[data-theme="dark"] .section-header h3,
+html[data-theme="dark"] .stat-value,
+html[data-theme="dark"] .sc-kpi-val,
+html[data-theme="dark"] .sc-roster-name,
+html[data-theme="dark"] .sc-hero-title-block h2,
+html[data-theme="dark"] .tournament-regulations summary {
+  color: var(--text) !important;
+}
+html[data-theme="dark"] #liveCountLabel {
+  background: #172337 !important;
+  color: #c3cfde !important;
+}
+html[data-theme="dark"] .badge-wait { background: #25344a !important; color: #c3cfde !important; }
+html[data-theme="dark"] .badge-serieA { background: rgba(245, 158, 11, 0.14) !important; color: #fcd34d !important; }
+html[data-theme="dark"] .badge-serieB { background: rgba(16, 185, 129, 0.14) !important; color: #6ee7b7 !important; }
+html[data-theme="dark"] .badge-rating { background: rgba(249, 115, 22, 0.15) !important; color: #fdba74 !important; }
+html[data-theme="dark"] table.data-table th {
+  background: #172337 !important;
+  color: #aab8ca !important;
+  border-bottom-color: var(--border) !important;
+}
+html[data-theme="dark"] table.data-table td { border-bottom-color: #25344a !important; }
+html[data-theme="dark"] .sc-countdown-box {
+  background: rgba(249, 115, 22, 0.12) !important;
+  border-color: rgba(249, 115, 22, 0.35) !important;
+}
+html[data-theme="dark"] .sc-cd-cell {
+  background: #172337 !important;
+  border-color: #35445c !important;
+}
+html[data-theme="dark"] .sc-cd-cell strong,
+html[data-theme="dark"] .sc-cd-label { color: #fdba74 !important; }
+html[data-theme="dark"] .sc-progress-track { background: #29364a !important; }
+html[data-theme="dark"] .sc-admin-banner { background: #080e18 !important; }
+html[data-theme="dark"] .modal-ios27 .modal-backdrop { background: rgba(2, 6, 14, 0.76) !important; }
+html[data-theme="dark"] .ios27-sheet,
+html[data-theme="dark"] .modal-card {
+  background: #111b2b !important;
+  border-color: #29364a !important;
+  color: #e7edf5 !important;
+}
+html[data-theme="dark"] .ios27-close-circle,
+html[data-theme="dark"] .ios27-btn-cancel,
+html[data-theme="dark"] .ios27-picker-item {
+  background: #172337 !important;
+  border-color: #35445c !important;
+  color: #d7e0eb !important;
+}
+html[data-theme="dark"] .ios27-picker-item.active {
+  background: rgba(249, 115, 22, 0.15) !important;
+  border-color: #f97316 !important;
+  color: #fdba74 !important;
+}
+html[data-theme="dark"] body.ref-scoring-mode,
+html[data-theme="dark"] body.ref-lineup-mode { background: #0b1220 !important; }
+html[data-theme="dark"] .step-pill,
+html[data-theme="dark"] .quota-chip {
+  background: #172337 !important;
+  border-color: #35445c !important;
+  color: #c3cfde !important;
+}
+
+@media (max-width: 480px) {
+  .theme-mode-control { min-height: 30px; padding: 2px 6px; gap: 3px; }
+  .theme-mode-control select { width: 70px; font-size: 0.72rem; }
+  .theme-mode-icon { width: 13px; height: 13px; }
+}

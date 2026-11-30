@@ -194,19 +194,86 @@ PB.bracket = {
 
       const arr = Object.values(stats).map((s) => ({ ...s, diff: s.ptsFor - s.ptsAgainst, subDiff: s.subWins - s.subLosses }));
       if (isTeam) {
-        arr.sort((a, b) => {
-          if (b.tablePts !== a.tablePts) return b.tablePts - a.tablePts;
-          if (a.h2h[b.teamId]) return -a.h2h[b.teamId];
-          if (b.subDiff !== a.subDiff) return b.subDiff - a.subDiff;
-          if (b.diff !== a.diff) return b.diff - a.diff;
-          return 0;
+        const byHeadToHead = (group) => {
+          if (group.length !== 2) return group;
+          const [a, b] = group;
+          const outcome = a.h2h[b.teamId] || 0;
+          return outcome > 0 ? [a, b] : outcome < 0 ? [b, a] : group;
+        };
+        const markDraw = (group) => {
+          if (group.length > 1) group.forEach((row) => { row.tieDrawNote = true; });
+        };
+        const tiedPointGroups = [];
+        [...arr].sort((a, b) => b.tablePts - a.tablePts).forEach((row) => {
+          const group = tiedPointGroups[tiedPointGroups.length - 1];
+          if (group && group[0].tablePts === row.tablePts) group.push(row);
+          else tiedPointGroups.push([row]);
         });
-        for (let i = 0; i < arr.length - 1; i++) {
-          const a = arr[i], b = arr[i + 1];
-          if (a.played > 0 && a.tablePts === b.tablePts && !a.h2h[b.teamId] && a.subDiff === b.subDiff && a.diff === b.diff) {
-            a.tieDrawNote = true; b.tieDrawNote = true;
+        const groupMatches = PB.state.data.matches.filter((match) => match.stage === "group" && match.group === gName);
+        const groupComplete = groupMatches.length > 0 && groupMatches.every((match) => match.status === "finished");
+
+        tiedPointGroups.forEach((group) => {
+          if (group.length === 2) {
+            let ordered = byHeadToHead(group);
+            const headToHead = ordered[0].h2h[ordered[1].teamId] || 0;
+            if (!headToHead) ordered = [...group].sort((a, b) => b.subDiff - a.subDiff || b.diff - a.diff);
+            if (groupComplete && ordered[0].subDiff === ordered[1].subDiff && ordered[0].diff === ordered[1].diff && !headToHead) {
+              markDraw(ordered);
+            }
+            group.splice(0, group.length, ...ordered);
+            return;
           }
-        }
+
+          if (group.length < 3) return;
+          const tiedIds = new Set(group.map((row) => row.teamId));
+          const directStats = new Map(group.map((row) => [row.teamId, { subDiff: 0, diff: 0 }]));
+          matches.filter((match) =>
+            match.group === gName && tiedIds.has(match.teamA) && tiedIds.has(match.teamB)
+          ).forEach((match) => {
+            const scoreA = Number(match.scoreA || 0);
+            const scoreB = Number(match.scoreB || 0);
+            let pointsA = 0, pointsB = 0;
+            if (Array.isArray(match.subMatches) && match.subMatches.length) {
+              match.subMatches.forEach((sub) => {
+                pointsA += Number(sub.scoreA || 0);
+                pointsB += Number(sub.scoreB || 0);
+              });
+            } else {
+              pointsA = scoreA;
+              pointsB = scoreB;
+            }
+            directStats.get(match.teamA).subDiff += scoreA - scoreB;
+            directStats.get(match.teamB).subDiff += scoreB - scoreA;
+            directStats.get(match.teamA).diff += pointsA - pointsB;
+            directStats.get(match.teamB).diff += pointsB - pointsA;
+          });
+
+          group.sort((a, b) => {
+            const directA = directStats.get(a.teamId);
+            const directB = directStats.get(b.teamId);
+            return directB.subDiff - directA.subDiff || directB.diff - directA.diff;
+          });
+
+          for (let i = 0; i < group.length;) {
+            const current = directStats.get(group[i].teamId);
+            let end = i + 1;
+            while (end < group.length) {
+              const next = directStats.get(group[end].teamId);
+              if (next.subDiff !== current.subDiff || next.diff !== current.diff) break;
+              end++;
+            }
+            const remainingTie = group.slice(i, end);
+            if (remainingTie.length === 2) {
+              const ordered = byHeadToHead(remainingTie);
+              group.splice(i, remainingTie.length, ...ordered);
+              if (groupComplete && !ordered[0].h2h[ordered[1].teamId]) markDraw(ordered);
+            } else {
+              if (groupComplete) markDraw(remainingTie);
+            }
+            i = end;
+          }
+        });
+        arr.splice(0, arr.length, ...tiedPointGroups.flat());
       } else {
         // Chuẩn luật Pickleball (USAP/IFP): Thắng -> Đối đầu -> Hiệu số điểm -> Tổng điểm ghi -> Bốc thăm
         arr.sort((a, b) => {

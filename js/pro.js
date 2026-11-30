@@ -68,6 +68,7 @@ PB.pro = {
     const el = document.getElementById("proPublicInfoSection");
     if (!el || !PB.state.data) return;
     this.ensureData();
+    this.renderTournamentRegulations();
     const d = PB.state.data;
     const info = d.info;
     const cfg = d.paymentConfig;
@@ -215,6 +216,21 @@ PB.pro = {
     this.startCountdown(info.startTime);
   },
 
+  renderTournamentRegulations() {
+    const el = document.getElementById("tournamentRegulationsSection");
+    if (!el || !PB.state.data) return;
+    const text = PB.state.data.tournamentRegulations || "";
+    el.innerHTML = text.trim() ? `
+      <details class="tournament-regulations">
+        <summary>
+          <span class="rules-summary-title">Điều lệ thi đấu</span>
+          <span class="rules-summary-hint">Thể thức • tính điểm • luật áp dụng</span>
+        </summary>
+        <div class="tournament-regulations-body">${PB.app.escape(text).replace(/\n/g, "<br>")}</div>
+      </details>
+    ` : "";
+  },
+
   startCountdown(startTimeStr) {
     if (this.countdownInterval) {
       clearInterval(this.countdownInterval);
@@ -359,7 +375,7 @@ PB.pro = {
 
         <div class="form-group">
           <label id="regNameLabel">${isTeam ? "Tên Đội / CLB *" : "Tên VĐV / Cặp đấu *"}</label>
-          <input type="text" id="regName" class="input" placeholder="${isTeam ? "VD: CLB Bính Dần A" : "VD: Hùng / Dương"}" />
+          <input type="text" id="regName" class="input" placeholder="${isTeam ? "VD: CLB Bình Dân A" : "VD: Hùng / Dương"}" />
         </div>
         <div class="form-grid" style="gap:8px;">
           <div class="form-group">
@@ -368,7 +384,7 @@ PB.pro = {
           </div>
           <div class="form-group">
             <label>CLB</label>
-            <input type="text" id="regClub" class="input" placeholder="VD: CLB Bính Dần" />
+            <input type="text" id="regClub" class="input" placeholder="VD: Bình Dân Pickleball" />
           </div>
         </div>
 
@@ -422,7 +438,7 @@ PB.pro = {
       const nameInp = document.getElementById("regName");
       const phoneLbl = document.getElementById("regPhoneLabel");
       if (nameLbl) nameLbl.textContent = isTeam ? "Tên Đội / CLB *" : "Tên VĐV / Cặp đấu *";
-      if (nameInp) nameInp.placeholder = isTeam ? "VD: CLB Bính Dần A" : "VD: Hùng / Dương";
+      if (nameInp) nameInp.placeholder = isTeam ? "VD: CLB Bình Dân A" : "VD: Hùng / Dương";
       if (phoneLbl) phoneLbl.textContent = isTeam ? "SĐT Đội trưởng / Đại diện *" : "Số điện thoại / Zalo *";
     }
   },
@@ -725,7 +741,7 @@ PB.pro = {
     el.innerHTML = `
       <div class="sc-admin-banner">
         <div class="sc-admin-profile">
-          <div class="sc-admin-avatar">BTC</div>
+          <div class="sc-admin-avatar"><img src="logo.png" alt="" /></div>
           <div>
             <div class="sc-admin-title">Quản trị viên giải đấu</div>
             <div class="sc-admin-sub">${PB.app.escape(d.tournamentName)} • ${d.paymentConfig.enabled ? "Cổng ĐK đang mở" : "Cổng ĐK đã đóng"}</div>
@@ -771,6 +787,16 @@ PB.pro = {
     const numCourts = Number(PB.state.data.settings.numCourts) || 4;
 
     el.innerHTML = `
+      <div class="card">
+        <div class="section-header">
+          <h3>Điều lệ thi đấu</h3>
+          <span class="badge badge-serieA">Theo tài liệu BTC</span>
+        </div>
+        <p class="muted" style="margin-top:0;">Nội dung này được hiển thị công khai cho VĐV và trọng tài.</p>
+        <textarea id="proTournamentRegulations" rows="14">${PB.app.escape(PB.state.data.tournamentRegulations || "")}</textarea>
+        <button class="btn btn-primary mt-12" onclick="PB.pro.saveTournamentRegulations()">Lưu điều lệ</button>
+      </div>
+
       <!-- 1. QUẢN LÝ ĐƠN ĐĂNG KÝ (SPORTCONNECT STYLE) -->
       <div class="card">
         <div class="section-header">
@@ -966,6 +992,12 @@ PB.pro = {
     PB.state.data.info.announcement = (document.getElementById("proAnnouncement")?.value || "").trim();
     PB.state.save();
     PB.app.toast("Đã lưu thông tin & giờ đếm ngược!");
+  },
+
+  saveTournamentRegulations() {
+    PB.state.data.tournamentRegulations = document.getElementById("proTournamentRegulations")?.value || "";
+    PB.state.save();
+    PB.app.toast("Đã lưu điều lệ thi đấu!");
   },
 
   savePaymentConfig() {

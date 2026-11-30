@@ -44,6 +44,21 @@ body {
   text-overflow: ellipsis;
   line-height: 1.2;
 }
+.brand-name { gap: 5px; }
+.brand-year { padding: 2px 5px; font-size: 0.62em; }
+.brand-tournament-name {
+  max-width: 52vw;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.68rem;
+}
+.tournament-regulations summary {
+  align-items: flex-start;
+  padding: 11px 12px;
+}
+.rules-summary-hint { font-size: 0.68rem; text-align: right; }
+.tournament-regulations-body { padding: 0 12px 12px; font-size: 0.82rem; }
 .topbar-meta {
   gap: 4px !important;
   margin-top: 2px !important;

@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Bính Dần Pickleball — Quản Lý Giải Đấu</title>
+  <title>Bình Dân Pickleball 1986 — Quản lý giải đấu</title>
+  <meta name="description" content="Quản lý giải đấu, lịch sân, sơ đồ knockout và tỷ số trực tiếp của Bình Dân Pickleball 1986." />
   <link rel="icon" type="image/png" href="logo.png" />
   <link rel="apple-touch-icon" href="logo.png" />
   <meta name="theme-color" content="#ffffff" />
@@ -24,10 +25,11 @@
     <div class="topbar-inner">
       <div class="topbar-left">
         <div class="brand-logo">
-          <img src="logo.png" alt="Bính Dần Pickleball" />
+          <img src="logo.png" alt="Logo Bình Dân Pickleball 1986" />
         </div>
         <div class="brand-info">
-          <h1 id="headerTournamentName">Giải Pickleball CLB Bính Dần 1986</h1>
+          <h1 class="brand-name">Bình Dân Pickleball <span class="brand-year">1986</span></h1>
+          <div id="headerTournamentName" class="brand-tournament-name">Giải Pickleball Bình Dân 1986</div>
           <div class="topbar-meta">
             <span id="syncBadge" class="chip chip-local">Đang kết nối...</span>
             <span id="ruleSummaryBadge" class="chip chip-rule">Đôi • Side-out • 11đ</span>
@@ -73,6 +75,7 @@
     <section id="tab-live" class="tab-panel active">
       <!-- Tournament Stats Strip (SportConnect Style) -->
       <div id="proPublicInfoSection" class="hidden"></div>
+      <div id="tournamentRegulationsSection"></div>
       <div id="liveMatchArea">
       <div id="tournamentStatsStrip" class="stats-strip"></div>
 

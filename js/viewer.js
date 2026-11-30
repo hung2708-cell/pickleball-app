@@ -376,7 +376,7 @@ PB.viewer = {
 
     const isMatchHl = this.highlightedTeamId && (m.teamA === this.highlightedTeamId || m.teamB === this.highlightedTeamId);
     return `
-      <div class="match-item ${isMatchHl ? "match-item-hl" : ""}">
+      <div class="match-item ${m.status === "live" ? "is-live" : ""} ${m.status === "finished" ? "is-finished" : ""} ${isMatchHl ? "match-item-hl" : ""}">
         <div>
           <div class="match-meta">
             ${statusBadge} ${stageBadge}

@@ -52,11 +52,11 @@ PB.admin = {
         <div class="form-grid" style="margin-bottom:10px;">
           <div class="form-group" style="margin-bottom:0;">
             <label>${isTeamMode ? "Tên Đội / CLB *" : "Tên VĐV / Cặp đấu *"}</label>
-            <input type="text" id="addTeamName" class="input" placeholder="${isTeamMode ? "VD: CLB Bính Dần A" : "VD: Hùng / Dương"}" />
+            <input type="text" id="addTeamName" class="input" placeholder="${isTeamMode ? "VD: CLB Bình Dân A" : "VD: Hùng / Dương"}" />
           </div>
           <div class="form-group" style="margin-bottom:0;">
             <label>CLB</label>
-            <input type="text" id="addTeamClub" class="input" placeholder="VD: CLB Bính Dần 1986" />
+            <input type="text" id="addTeamClub" class="input" placeholder="VD: Bình Dân Pickleball 1986" />
           </div>
           <div class="form-group" style="margin-bottom:0;">
             <label>Nội dung / Giới tính</label>
@@ -102,7 +102,7 @@ PB.admin = {
 
         <div class="form-group">
           <label>Hoặc dán nhanh danh sách từ Zalo / Excel (Định dạng: <strong>Tên - CLB - Giới tính - Trình</strong>):</label>
-          <textarea id="bulkTeamsInput" rows="3" placeholder="Mỗi dòng 1 đội/cặp:&#10;Hùng / Dương - CLB Bính Dần - Nam Nữ - 3.2&#10;Nam / Khánh - CLB Độc Lập - Nam - 3.0&#10;Lý / Thư - CLB Thục Phán - Nữ - 2.8"></textarea>
+          <textarea id="bulkTeamsInput" rows="3" placeholder="Mỗi dòng 1 đội/cặp:&#10;Hùng / Dương - Bình Dân Pickleball - Nam Nữ - 3.2&#10;Nam / Khánh - CLB Độc Lập - Nam - 3.0&#10;Lý / Thư - CLB Thục Phán - Nữ - 2.8"></textarea>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
           <button class="btn btn-secondary" onclick="PB.admin.addBulkTeams()">+ Dán thêm hàng loạt</button>
@@ -157,7 +157,7 @@ PB.admin = {
 
       <div class="card">
         <div class="section-header">
-          <h3>Danh sách đã đăng ký (${teams.length} đội)</h3>
+          <h3>Danh sách đội tham dự (${teams.length})</h3>
           <button class="btn btn-sm btn-danger" onclick="PB.admin.clearAllTeams()">Xóa hết đội</button>
         </div>
         <div class="table-wrap">
@@ -478,7 +478,7 @@ PB.admin = {
   },
 
   async clearAllTeams() {
-    if (!(await PB.ui.confirm("Toàn bộ danh sách VĐV/đội, lịch thi đấu, đơn đăng ký và BXH trình CLB cũ sẽ bị xóa sạch.", "Xóa sạch dữ liệu VĐV cũ", true))) return;
+    if (!(await PB.ui.confirm("Toàn bộ danh sách VĐV/đội, lịch thi đấu và BXH trình CLB cũ sẽ bị xóa sạch.", "Xóa sạch dữ liệu VĐV cũ", true))) return;
     PB.state.data.teams = [];
     PB.state.data.matches = [];
     PB.state.data.registrations = [];

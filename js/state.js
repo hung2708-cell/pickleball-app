@@ -13,7 +13,22 @@ PB.state = {
 
   createDefaultData() {
     return {
-      tournamentName: "Giải Pickleball CLB Bính Dần 1986",
+      tournamentName: "Giải Pickleball Bình Dân 1986",
+      tournamentRegulations: `V. THỂ THỨC THI ĐẤU
+1. Căn cứ số đội đăng ký, Ban Tổ chức quyết định thể thức thi đấu tại cuộc họp chuyên môn.
+- Mỗi đội thi đấu lần lượt 4 trận đôi: Đôi nữ, Đôi nam, Đôi nam nữ 1 và Đôi nam nữ 2. Mỗi vận động viên được đăng ký tối đa 2 trận.
+- Trước khi thi đấu, huấn luyện viên hoặc đội trưởng đăng ký đội hình cả 4 trận đôi và thứ tự thi đấu đơn (nếu có) với trọng tài.
+- Vòng bảng: thi đấu 4 trận đôi, mỗi trận 15 điểm; đổi sân tại 8 điểm.
+- Vòng loại trực tiếp: thi đấu 4 trận đôi, mỗi trận 15 điểm; đổi sân tại 8 điểm. Nếu tỷ số 14-14, tiếp tục đến khi một đôi thắng cách biệt 2 điểm, tối đa 18 điểm. Nếu hòa 2-2 sau 4 trận đôi, thi đấu 1 trận đơn quyết định đến 21 điểm theo luật tính điểm trực tiếp, theo thứ tự đăng ký; nam gặp nam, nữ gặp nữ, mỗi cặp thi đấu 4 điểm và đổi sân tại 11 điểm.
+
+2. Cách tính điểm và xếp hạng
+- Thắng trận được 3 điểm, hòa 2 điểm, thua 1 điểm, bỏ cuộc 0 điểm. Đôi được xử thắng khi đối thủ bỏ cuộc với tỷ số 15-0; đội được xử thắng khi đối thủ bỏ cuộc với tỷ số 4-0 (mỗi trận đôi 15-0).
+- Đội có tổng điểm cao hơn xếp trên. Nếu 2 đội bằng điểm, đội thắng trận đối đầu trực tiếp xếp trên.
+- Nếu từ 3 đội trở lên bằng điểm, chỉ xét kết quả trực tiếp giữa các đội đang bằng điểm: hiệu số hiệp thắng-thua, sau đó hiệu số điểm thắng-thua, cuối cùng bốc thăm. Nếu trong quá trình xét chỉ còn 2 đội bằng nhau, bỏ qua tiêu chí tiếp theo và phân hạng bằng kết quả đối đầu trực tiếp.
+
+VII. LUẬT THI ĐẤU
+- Áp dụng luật Pickleball hiện hành theo Quyết định số 494/QĐTDTTVN ngày 26/5/2025 của Cục Thể dục Thể thao Việt Nam.
+- Bóng thi đấu do Ban Tổ chức cung cấp và sẽ được công bố tại lễ bốc thăm.`,
       passwords: { ...PB.config.defaultPasswords },
       settings: {
         category: "doubles",       // 'doubles' | 'team'
@@ -229,10 +244,10 @@ PB.state = {
     d.settings.category = category;
 
     if (category === "team") {
-      d.tournamentName = "Giải Đồng Đội Pickleball Bính Dần 1986";
+      d.tournamentName = "Giải Đồng Đội Pickleball Bình Dân 1986";
       d.settings.knockoutMode = "single";
       const sampleTeams = [
-        { name: "CLB Bính Dần A", group: "A", roster: [
+        { name: "CLB Bình Dân A", group: "A", roster: [
           { name: "Hùng", gender: "M" }, { name: "Nam", gender: "M" }, { name: "Dũng", gender: "M" },
           { name: "Dương", gender: "F" }, { name: "Hạnh", gender: "F" }, { name: "Lý", gender: "F" }
         ]},

@@ -14,6 +14,11 @@ window.PB = window.PB || {};
 
 PB.rules = {
 
+  getFormatSummary(settings) {
+    if (settings.category === "team") return "Đồng đội • 4 trận đôi • 15 điểm";
+    return `Đôi • ${settings.scoringMode === "sideout" ? "Side-out" : "Rally"} • ${Number(settings.targetPoints) || 11}đ (BO${Number(settings.bestOf) || 1})`;
+  },
+
   isTeamSubReached(tie, sm) {
     if (!sm) return false;
     if (sm.status === "finished") return true;

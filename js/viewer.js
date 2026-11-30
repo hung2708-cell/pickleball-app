@@ -304,7 +304,7 @@ PB.viewer = {
         const callout = PB.rules.getCallout(m, data.settings);
         const setsHtml = m.sets.length ? `<div class="set-pills">Các set: ${m.sets.map((s) => `${s.a}-${s.b}`).join(", ")}</div>` : "";
         return `
-          <div class="court-card">
+          <div class="court-card ${m.status === "live" ? "is-live" : "is-queued"}">
             <div class="court-card-head">
               <div>
                 <span class="court-pill">Sân ${m.court || "?"}</span> <span class="muted" style="margin-left:6px;">${PB.app.escape(m.roundName)}</span>

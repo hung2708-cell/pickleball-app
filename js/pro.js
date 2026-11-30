@@ -75,7 +75,6 @@ PB.pro = {
       <div class="sc-hero-card">
         <div class="sc-hero-cover ${hasBanner ? "has-img" : ""}" ${hasBanner ? `style="background-image:url('${PB.app.escape(info.banner)}')"` : ""}>
           <div class="sc-hero-overlay">
-            <img class="sc-hero-emblem" src="logo.png" alt="" />
             <div class="sc-hero-top-badges">
               <span class="sc-status-pill ${liveCount ? "open" : "closed"}">${liveCount ? `● ${liveCount} TRẬN ĐANG ĐẤU` : "GIẢI ĐẤU"}</span>
               <span class="sc-team-count-pill">${curTeams} đội tham dự</span>
@@ -92,8 +91,7 @@ PB.pro = {
 
           ${d.teams.length ? `
             <div class="sc-hero-cta-row">
-              <button class="btn btn-success sc-btn-checkin" style="flex:1;" onclick="PB.pro.openCheckInModal()">✓ Check-in đến sân (${d.teams.filter(t => t.checkedIn).length}/${d.teams.length})</button>
-              <button class="btn btn-secondary sc-btn-qr" onclick="PB.viewer.openQrModal()">Mã QR</button>
+              <button class="btn btn-success sc-btn-checkin" onclick="PB.pro.openCheckInModal()">✓ Check-in đội</button>
             </div>
           ` : ""}
 
